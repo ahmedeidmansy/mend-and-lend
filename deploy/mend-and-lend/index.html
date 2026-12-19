@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mend & Lend in Kettlebridge: borrow tools from the tool library, book a repair café slot, follow repair guides and find donated spare parts, with an assistant that runs in your browser.">
+    <title>Mend &amp; Lend · Kettlebridge repair café and tool library</title>
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="kettlebridge.css">
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body class="town works" id="top">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="town-header">
+      <a class="brand" href="#top"><span class="brand-seal" aria-hidden="true">K</span><span class="brand-name">Mend &amp; Lend<small>Kettlebridge repair works</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#cafe">Repair café</a>
+        <a href="#library">Tool library</a>
+        <a href="#guides">Repair guides</a>
+        <a href="#bookings">Your bookings</a>
+        <a class="nav-feature" href="#assistant">Ask the assistant</a>
+      </nav>
+    </header>
+    <main class="town-main" id="content">
+      <section class="intro town-hero" aria-labelledby="welcome">
+        <div class="hero-content">
+          <p class="hero-kicker">THE MILL YARD / KETTLEBRIDGE</p>
+          <h1 id="welcome">Fix what<br><em>you love.</em></h1>
+          <p class="hero-summary">Borrow a tool, learn the fix, or bring a broken favourite to our volunteer repair café.</p>
+          <div class="hero-actions"><a class="solid" href="#cafe">Book a repair <span aria-hidden="true">↘</span></a><a class="ghost" href="#library">Browse tools <span aria-hidden="true">↗</span></a></div>
+          <p class="demo-note">Fictional demonstration. Bookings stay in this tab. No payment is taken.</p>
+        </div>
+        <figure class="hero-art" aria-hidden="true"><img src="kettle-workbench.webp" alt="" width="1402" height="1122" fetchpriority="high"><figcaption class="art-tag">PLATE 01 / WORKSHOP STUDY</figcaption></figure>
+      </section>
+      <div class="town-strip"><a href="#library"><span>Borrow</span><strong>Tool library</strong></a><a href="#guides"><span>Learn</span><strong>Repair guides</strong></a><a class="strip-part" href="#visit"><span>Kettlebridge network</span><strong>Next door: Parts Exchange <span aria-hidden="true">↗</span></strong></a></div>
+
+      <section id="visit" aria-labelledby="visit-heading">
+        <p class="section-label">The address book</p>
+        <h2 id="visit-heading">Find us</h2>
+        <p>Address: <span id="site-address"></span></p>
+        <p>Open: <span id="site-hours"></span></p>
+        <p>Phone: <span id="site-phone"></span> · Email: <span id="site-email"></span></p>
+        <p id="cafe-note"></p>
+        <p id="loan-note"></p>
+        <p>Need a spare part? Try the <a id="partner-link" href="https://kettlebridge-parts-library.netlify.app/">Kettlebridge Parts Exchange</a> — <span id="partner-note"></span>.</p>
+      </section>
+
+      <section id="cafe" aria-labelledby="cafe-heading">
+        <p class="section-label">01 / At the workbench</p>
+        <h2 id="cafe-heading">Repair café</h2>
+        <p>Bring one broken item and sit with a volunteer fixer. Booking a place is free.</p>
+        <div id="sessions-list" class="cards"></div>
+        <form id="slot-form" class="panel">
+          <h3>Book a place</h3>
+          <label for="session-select">Session</label>
+          <select id="session-select" name="sessionId" required></select>
+          <label for="item-desc">What are you bringing?</label>
+          <input id="item-desc" name="itemDescription" required minlength="3" maxlength="140" placeholder="e.g. a toaster that won't heat">
+          <label for="fixer-name">Your name</label>
+          <input id="fixer-name" name="visitorName" autocomplete="name" required maxlength="80">
+          <button type="submit">Book the slot</button>
+          <p id="slot-status" role="status"></p>
+        </form>
+      </section>
+
+      <section id="library" aria-labelledby="library-heading">
+        <p class="section-label">02 / The shared kit</p>
+        <h2 id="library-heading">Tool library</h2>
+        <p>Reserve up to three tools and collect them during opening hours. Loans are free for up to 7 days.</p>
+        <div id="tools-list" class="cards"></div>
+        <form id="reserve-form" class="panel">
+          <h3>Add to your reservation list</h3>
+          <label for="tool-select">Tool</label>
+          <select id="tool-select" name="toolId" required></select>
+          <label for="day-select">Collection day</label>
+          <select id="day-select" name="day" required></select>
+          <button type="submit">Add to list</button>
+        </form>
+        <div class="panel">
+          <h3>Your reservation list</h3>
+          <p id="basket-status" role="status"></p>
+          <ul id="basket-lines"></ul>
+          <form id="basket-confirm-form">
+            <label for="reserver-name">Your name</label>
+            <input id="reserver-name" name="visitorName" autocomplete="name" required maxlength="80">
+            <button type="submit">Confirm reservations</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="guides" aria-labelledby="guides-heading">
+        <p class="section-label">03 / On the workbench</p>
+        <h2 id="guides-heading">Repair guides</h2>
+        <p>Written by our volunteer fixers. The assistant can walk you through any of these and reserve the tools they need.</p>
+        <div id="guides-list" class="cards"></div>
+      </section>
+
+      <section id="bookings" aria-labelledby="bookings-heading">
+        <p class="section-label">Your bench tickets</p>
+        <h2 id="bookings-heading">Your bookings</h2>
+        <p>Bookings you make on this page appear here, with their codes.</p>
+        <ul id="bookings-list"></ul>
+        <form id="cancel-form" class="panel">
+          <h3>Cancel a booking</h3>
+          <label for="cancel-code">Booking code</label>
+          <input id="cancel-code" name="code" required maxlength="12" placeholder="e.g. RC-1001">
+          <label for="cancel-name">Name on the booking</label>
+          <input id="cancel-name" name="visitorName" autocomplete="name" required maxlength="80">
+          <button type="submit">Cancel the booking</button>
+          <p id="cancel-status" role="status"></p>
+        </form>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <p class="section-label">Ask at the workshop counter</p>
+        <h2 id="assistant-heading">Ask Mend &amp; Lend</h2>
+        <p>The assistant can tell you what tools are free, reserve them for you, book a repair café slot, walk you through a repair guide and ask the Kettlebridge Parts Exchange what donated parts it has.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="town-footer">
+      <p class="foot-mark">KETTLEBRIDGE / 01</p>
+      <p>Mend &amp; Lend · Unit 3, The Mill Yard, Kettlebridge · A demonstration open agentic website. Kettlebridge and all listings are fictional.</p>
+    </footer>
+  </body>
+</html>

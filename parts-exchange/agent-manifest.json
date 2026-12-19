@@ -1,0 +1,75 @@
+{
+  "brand": "Kettlebridge Parts Exchange Assistant",
+  "networks": [
+    {
+      "name": "parts_exchange",
+      "front_man": "parts_exchange_assistant",
+      "hocon": "./parts_exchange.network.json",
+      "description": "Ask which donated spare parts are on the shelves, their condition and where they are shelved.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Do you have any bike parts?",
+        "What condition is the 700c inner tube in, and where is it shelved?",
+        "Do you have a zip pull for a jacket?",
+        "Can you put a tap washer aside for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "parts_exchange",
+    "front_man": "parts_exchange_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "parts_exchange",
+        "front_man": "parts_exchange_assistant",
+        "aliases": [
+          "parts_exchange",
+          "parts_exchange_assistant"
+        ],
+        "url": "parts_exchange"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_parts_state"
+    ]
+  }
+}

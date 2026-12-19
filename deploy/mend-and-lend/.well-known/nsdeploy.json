@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mend_and_lend",
+      "front_man": "mend_lend_assistant",
+      "aliases": [
+        "mend_and_lend",
+        "mend_lend_assistant"
+      ],
+      "url": "mend_and_lend"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

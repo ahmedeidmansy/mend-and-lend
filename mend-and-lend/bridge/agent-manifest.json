@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "mend_and_lend"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

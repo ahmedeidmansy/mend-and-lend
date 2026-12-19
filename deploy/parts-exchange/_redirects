@@ -1,0 +1,2 @@
+/.well-known/nsdeploy.json /discovery/nsdeploy.json 200
+/.well-known/nsdeploy-agent.json /discovery/nsdeploy-agent.json 200

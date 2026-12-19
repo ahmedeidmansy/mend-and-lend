@@ -1,0 +1,84 @@
+{
+  "brand": "Mend & Lend Assistant",
+  "networks": [
+    {
+      "name": "mend_and_lend",
+      "front_man": "mend_lend_assistant",
+      "hocon": "./mend_and_lend.network.json",
+      "description": "Borrow tools, book a repair café slot, follow repair guides and find donated spare parts.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which tools can I borrow, and is a cordless drill free this Saturday?",
+        "My kitchen chair wobbles. How do I fix it, and what do I need?",
+        "Reserve a cordless drill and an orbital sander for me to collect on Saturday. My name is Sam Lee.",
+        "Book me a repair café slot this Saturday for a toaster that won't heat. My name is Sam Lee.",
+        "Ask the Parts Exchange if it has a zip pull for a jacket.",
+        "Can you deliver a drill to my house?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mend_and_lend",
+    "front_man": "mend_lend_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#166534"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mend_and_lend",
+        "front_man": "mend_lend_assistant",
+        "aliases": [
+          "mend_and_lend",
+          "mend_lend_assistant"
+        ],
+        "url": "mend_and_lend"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shed_state",
+      "get_repair_guide",
+      "set_tool_reservations",
+      "confirm_tool_reservations",
+      "book_repair_slot",
+      "cancel_shed_booking"
+    ]
+  }
+}

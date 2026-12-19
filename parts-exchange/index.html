@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Kettlebridge Parts Exchange: donated spare parts, free to take, with an assistant that runs in your browser and that other agentic websites can ask.">
+    <title>Kettlebridge Parts Exchange · donated spare parts</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="kettlebridge.css">
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body class="town exchange" id="top">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="town-header">
+      <a class="brand" href="#top"><span class="brand-seal" aria-hidden="true">K</span><span class="brand-name">Parts Exchange<small>Kettlebridge reuse depot</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#shelves">Shelves</a>
+        <a href="#visit">Find us</a>
+        <a class="nav-feature" href="#assistant">Ask the assistant</a>
+      </nav>
+    </header>
+    <main class="town-main" id="content">
+      <section class="intro town-hero" aria-labelledby="welcome">
+        <div class="hero-content">
+          <p class="hero-kicker">FOUNDRY LANE / KETTLEBRIDGE</p>
+          <h1 id="welcome">Small parts.<br><em>Big saves.</em></h1>
+          <p class="hero-summary">Find a spare on the community shelves. Donated by neighbours, free to take, and ready for another repair.</p>
+          <div class="hero-actions"><a class="solid" href="#shelves">Browse the shelves <span aria-hidden="true">↘</span></a><a class="ghost" href="#assistant">Ask about stock <span aria-hidden="true">↗</span></a></div>
+          <p class="demo-note">Fictional demonstration. All stock is sample data. No real parts are held or sold.</p>
+        </div>
+        <figure class="hero-art" aria-hidden="true"><img src="kettle-shelves.svg" alt="" width="620" height="540" fetchpriority="high"><figcaption class="art-tag">PLATE 02 / SHELVES</figcaption></figure>
+      </section>
+      <div class="town-strip"><a href="#shelves"><span>Find it</span><strong>Donated parts</strong></a><a href="#visit"><span>Collect it</span><strong>Hours and directions</strong></a><a class="strip-part" href="#visit"><span>Kettlebridge network</span><strong>Next door: Mend & Lend <span aria-hidden="true">↗</span></strong></a></div>
+
+      <section id="visit" aria-labelledby="visit-heading">
+        <p class="section-label">The address book</p>
+        <h2 id="visit-heading">Find us</h2>
+        <p>Address: <span id="site-address"></span></p>
+        <p>Open: <span id="site-hours"></span></p>
+        <p>Phone: <span id="site-phone"></span> · Email: <span id="site-email"></span></p>
+        <p id="site-note"></p>
+        <p>Need tools or a hand with the repair itself? Try <a id="partner-link" href="http://127.0.0.1:8090/">Mend &amp; Lend</a> — <span id="partner-note"></span>.</p>
+      </section>
+
+      <section id="shelves" aria-labelledby="shelves-heading">
+        <p class="section-label">01 / The inventory</p>
+        <h2 id="shelves-heading">On the shelves today</h2>
+        <p>Stock changes as parts are donated and taken. First come, first served.</p>
+        <div id="parts-list" class="cards"></div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <p class="section-label">Ask at the parts counter</p>
+        <h2 id="assistant-heading">Ask the Parts Exchange</h2>
+        <p>The assistant can tell you which donated parts are on the shelves, their condition and where they are shelved.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="town-footer">
+      <p class="foot-mark">KETTLEBRIDGE / 02</p>
+      <p>Kettlebridge Parts Exchange · 14 Foundry Lane, Kettlebridge · A demonstration open agentic website. Kettlebridge and all stock are fictional.</p>
+    </footer>
+  </body>
+</html>

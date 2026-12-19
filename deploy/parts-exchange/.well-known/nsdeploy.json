@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "parts_exchange",
+      "front_man": "parts_exchange_assistant",
+      "aliases": [
+        "parts_exchange",
+        "parts_exchange_assistant"
+      ],
+      "url": "parts_exchange"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
